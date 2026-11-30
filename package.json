@@ -41,8 +41,8 @@
   "devDependencies": {
     "@amiceli/vitest-cucumber": "8.0.1",
     "@biomejs/biome": "2.6.9",
-    "@systemfsoftware/stryker-js": "23.2.2",
-    "@systemfsoftware/stryker-js-vitest-runner": "10.1.2",
+    "@systemfsoftware/stryker-js": "23.3.0",
+    "@systemfsoftware/stryker-js-vitest-runner": "10.2.0",
     "@vitest/coverage-v8": "5.1.2",
     "fast-check": "4.11.0",
     "knip": "6.48.0",
