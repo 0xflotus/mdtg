@@ -36,6 +36,7 @@
     "time"
   ],
   "author": "0xflotus",
+  "homepage": "https://github.com/0xflotus/mdtg",
   "license": "MIT",
   "description": "This package offers you methods to convert Date Objects to military date time group and vice versa",
   "devDependencies": {
