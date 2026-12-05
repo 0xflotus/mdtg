@@ -25,6 +25,9 @@ formatMDTG(date); // "12115530Zaug24" (extended by default)
 
 const value = formatMDTG(date, { timezone: "A" }); // "12125530Aaug24"
 parseMDTG(value).toISOString(); // "2024-08-12T11:55:30.000Z"
+
+formatMDTG(date, { timezone: "J" }); // Host's local time
+formatMDTG(date, { timezone: "K" }); // "12215530Kaug24"
 ```
 
 ## Documentation

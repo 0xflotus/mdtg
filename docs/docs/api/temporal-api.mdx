@@ -15,9 +15,9 @@ throws an `Error`.
 Accepts `Temporal.PlainDate`, `Temporal.PlainDateTime`, or
 `Temporal.ZonedDateTime`. A `PlainDate` is formatted at midnight UTC. A
 `PlainDateTime` uses the `timezone` option (a NATO letter, defaulting to `Z`)
-for its wall-clock time. A `ZonedDateTime` uses its own wall-clock time and
-offset; the offset must be a whole number of hours supported by an MDTG
-timezone letter.
+for its wall-clock time. `J` uses the host's local time zone. A
+`ZonedDateTime` uses its own wall-clock time and offset; the offset must be a
+whole number of hours supported by an MDTG timezone letter.
 
 ```js
 import { formatTemporalMDTG } from "mdtg";
@@ -29,6 +29,11 @@ formatTemporalMDTG(Temporal.PlainDateTime.from("2024-08-12T11:55:30"), {
   timezone: "A",
 });
 // "12115530Aaug24"
+
+formatTemporalMDTG(Temporal.PlainDateTime.from("2024-08-12T11:55:30"), {
+  timezone: "J",
+});
+// Uses the host's local time and letter J.
 ```
 
 ## `parseTemporalMDTG(value, options)`
@@ -36,7 +41,8 @@ formatTemporalMDTG(Temporal.PlainDateTime.from("2024-08-12T11:55:30"), {
 Parsing requires `type`: `"plainDate"`, `"plainDateTime"`, or
 `"zonedDateTime"`. The returned `PlainDate` discards the MDTG time and zone;
 `PlainDateTime` retains the wall-clock date/time but discards the zone. A
-`ZonedDateTime` uses the fixed offset represented by the MDTG timezone letter.
+`ZonedDateTime` uses the fixed offset represented by its MDTG timezone letter,
+except for `J`, which uses the host's local time zone.
 
 ```js
 import { parseTemporalMDTG } from "mdtg";
