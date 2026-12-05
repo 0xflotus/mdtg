@@ -20,7 +20,7 @@
     "format": "biome check .",
     "knip": "knip",
     "lint": "biome lint .",
-    "prettier": "prettier **/*.yml",
+    "prettier": "prettier --check \"**/*.yml\"",
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
     "test:property": "vitest run --project property",
