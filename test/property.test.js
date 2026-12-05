@@ -2,7 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { formatMDTG, parseMDTG } from "../src/index.js";
 
-const timezones = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const timezones = [..."ABCDEFGHIKLMNOPQRSTUVWXYZ"];
 
 const arbitraryDate = fc.date({
   min: new Date(Date.UTC(2001, 0, 2)),

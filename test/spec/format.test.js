@@ -17,8 +17,17 @@ describe("formatMDTG()", () => {
     [{ form: "unknown" }, "12115530Zaug24"],
     [{ form: "short", timezone: "Y" }, "112355Y"],
     [{ form: "short", timezone: "y" }, "112355Y"],
+    [{ timezone: "K" }, "12215530Kaug24"],
+    [{ timezone: "L" }, "12225530Laug24"],
+    [{ timezone: "M" }, "12235530Maug24"],
   ])("formats %o as %s", (options, expected) => {
     expect(formatMDTG(date, options)).toBe(expected);
+  });
+
+  it("formats J using the host's local time", () => {
+    const localDate = new Date(2024, 7, 12, 11, 55, 30);
+
+    expect(formatMDTG(localDate, { timezone: "J" })).toBe("12115530Jaug24");
   });
 
   it("uses the current date by default", () => {
@@ -91,11 +100,29 @@ describe("invalid MDTG formatting", () => {
 
 describe("date boundaries", () => {
   it.each([
+    [new Date(Date.UTC(2000, 0, 1)), { form: "standard" }, "010000Zjan00"],
+    [new Date(Date.UTC(2099, 11, 31)), { form: "standard" }, "310000Zdec99"],
     [new Date(Date.UTC(2001, 11, 31, 23, 59)), { form: "standard", timezone: "A" }, "010059Ajan02"],
     [new Date(Date.UTC(2002, 0, 1)), { form: "standard", timezone: "Y" }, "311200Ydec01"],
     [new Date(Date.UTC(2024, 7, 31, 23, 30)), { form: "standard", timezone: "A" }, "010030Asep24"],
     [new Date(Date.UTC(2024, 1, 29, 12)), { form: "standard" }, "291200Zfeb24"],
+    [new Date(Date.UTC(2100, 0, 1)), { form: "standard", timezone: "Y" }, "311200Ydec99"],
   ])("formats %s correctly", (date, options, expected) => {
     expect(formatMDTG(date, options)).toBe(expected);
+  });
+
+  it.each([
+    [new Date(Date.UTC(1999, 11, 31)), { form: "standard" }],
+    [new Date(Date.UTC(2100, 0, 1)), { form: "standard" }],
+    [new Date(Date.UTC(1999, 11, 31)), {}],
+    [new Date(Date.UTC(2100, 0, 1)), {}],
+  ])("rejects years outside 2000–2099 in year-bearing formats", (date, options) => {
+    expect(() => formatMDTG(date, options)).toThrow(
+      new RangeError("MDTG year must be between 2000 and 2099"),
+    );
+  });
+
+  it("allows years outside 2000–2099 in the short form", () => {
+    expect(formatMDTG(new Date(Date.UTC(2100, 0, 1)), { form: "short" })).toBe("010000Z");
   });
 });
