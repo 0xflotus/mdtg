@@ -9,7 +9,7 @@ describe("parseMDTG()", () => {
   it.each([
     ["12115530Zaug24", new Date(Date.UTC(2024, 7, 12, 11, 55, 30))],
     ["12115530Aaug24", new Date(Date.UTC(2024, 7, 12, 10, 55, 30))],
-    ["12115530mAUG24", new Date(Date.UTC(2024, 7, 11, 22, 55, 30))],
+    ["12115530mAUG24", new Date(Date.UTC(2024, 7, 11, 23, 55, 30))],
     ["121155Zaug24", new Date(Date.UTC(2024, 7, 12, 11, 55))],
   ])("parses %s", (value, expected) => {
     expect(parseMDTG(value)).toEqual(expected);
@@ -56,10 +56,10 @@ describe("parseMDTG()", () => {
 
   it.each([
     ["121155z", new Date(Date.UTC(2024, 7, 12, 11, 55))],
-    ["121355M", new Date(Date.UTC(2024, 7, 12, 0, 55))],
-    ["121355L", new Date(Date.UTC(2024, 7, 12, 1, 55))],
-    ["121355K", new Date(Date.UTC(2024, 7, 12, 2, 55))],
-    ["121355J", new Date(Date.UTC(2024, 7, 12, 3, 55))],
+    ["121355M", new Date(Date.UTC(2024, 7, 12, 1, 55))],
+    ["121355L", new Date(Date.UTC(2024, 7, 12, 2, 55))],
+    ["121355K", new Date(Date.UTC(2024, 7, 12, 3, 55))],
+    ["121355J", new Date(2024, 7, 12, 13, 55)],
     ["121355I", new Date(Date.UTC(2024, 7, 12, 4, 55))],
     ["121355H", new Date(Date.UTC(2024, 7, 12, 5, 55))],
     ["121355G", new Date(Date.UTC(2024, 7, 12, 6, 55))],
@@ -89,6 +89,10 @@ describe("parseMDTG()", () => {
     expect(parseMDTG(value)).toEqual(expected);
   });
 
+  it("parses J using the host's local time", () => {
+    expect(parseMDTG("121355Jaug24")).toEqual(new Date(2024, 7, 12, 13, 55));
+  });
+
   it.each(["121155", "abcdefg", "12115530Zfoo24", "12115530!aug24", ""])(
     "rejects invalid input %s",
     (value) => {
@@ -112,7 +116,7 @@ describe.skipIf(!globalThis.Temporal)("parseMDTG() - native Temporal API", () =>
   it.each([
     ["12115530Zaug24", "2024-08-12T11:55:30Z"],
     ["12115530Aaug24", "2024-08-12T10:55:30Z"],
-    ["12115530mAUG24", "2024-08-11T22:55:30Z"],
+    ["12115530mAUG24", "2024-08-11T23:55:30Z"],
     ["121155Zaug24", "2024-08-12T11:55:00Z"],
   ])("parses %s as Temporal.Instant", (value, expected) => {
     const result = parseMDTG(value);

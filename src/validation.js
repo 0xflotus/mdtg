@@ -26,7 +26,7 @@ export const validateTimezone = (timezone) => {
   if (typeof timezone !== "string") return "Z";
 
   const key = timezone.toUpperCase();
-  return key in OFFSETS ? key : "Z";
+  return key === "J" || key in OFFSETS ? key : "Z";
 };
 
 export const validateDateTime = ({ year, month, day, hours, minutes, seconds }) => {

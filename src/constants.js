@@ -36,10 +36,9 @@ export const OFFSETS = Object.freeze({
   G: -7,
   H: -8,
   I: -9,
-  J: -10,
-  K: -11,
-  L: -12,
-  M: -13,
+  K: -10,
+  L: -11,
+  M: -12,
 });
 
 export const SHORT_FORMAT_REGEX = /^[0-9]{6}[A-Z]$/i;

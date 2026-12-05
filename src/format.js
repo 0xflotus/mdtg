@@ -10,6 +10,7 @@ import {
 const normalizeNumber = (number) => String(number).padStart(2, "0");
 
 const createDateWithOffset = (date, offset) => new Date(date.getTime() - offset * 60 * 60 * 1000);
+const createLocalDate = (date) => new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000);
 
 const buildShort = (date, timezone) => {
   const result = [date.getUTCDate(), date.getUTCHours(), date.getUTCMinutes()]
@@ -55,7 +56,8 @@ export const formatMDTG = (date = new Date(), { form, timezone: timezoneInput } 
   validateDate(date);
 
   const timezone = validateTimezone(timezoneInput);
-  const adjustedDate = createDateWithOffset(date, OFFSETS[timezone]);
+  const adjustedDate =
+    timezone === "J" ? createLocalDate(date) : createDateWithOffset(date, OFFSETS[timezone]);
 
   switch (form) {
     case FORM.SHORT:

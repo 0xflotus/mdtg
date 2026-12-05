@@ -66,14 +66,25 @@ export const formatTemporalMDTG = (value, { form, timezone: timezoneInput } = {}
   } else if (value instanceof Temporal.PlainDateTime) {
     const plainDateTime = value.withCalendar("iso8601");
     timezone = validateTimezone(timezoneInput);
-    date = createUTCDate(
-      plainDateTime.year,
-      plainDateTime.month,
-      plainDateTime.day,
-      plainDateTime.hour + OFFSETS[timezone],
-      plainDateTime.minute,
-      plainDateTime.second,
-    );
+    if (timezone === "J") {
+      date = new Date(
+        plainDateTime.year,
+        plainDateTime.month - 1,
+        plainDateTime.day,
+        plainDateTime.hour,
+        plainDateTime.minute,
+        plainDateTime.second,
+      );
+    } else {
+      date = createUTCDate(
+        plainDateTime.year,
+        plainDateTime.month,
+        plainDateTime.day,
+        plainDateTime.hour + OFFSETS[timezone],
+        plainDateTime.minute,
+        plainDateTime.second,
+      );
+    }
   } else if (value instanceof Temporal.ZonedDateTime) {
     const zonedDateTime = value.withCalendar("iso8601");
     timezone = getTimezoneForOffset(zonedDateTime.offsetNanoseconds);
@@ -115,7 +126,7 @@ export const parseTemporalMDTG = (value, { type, referenceDate } = {}) => {
 
   const parsedDate = parseMDTG(value, parseOptions);
   const timezone = getTimezoneFromMDTG(value);
-  const offset = getTimezoneOffset(timezone);
+  const offset = timezone === "J" ? Temporal.Now.timeZoneId() : getTimezoneOffset(timezone);
   const zonedDateTime = Temporal.Instant.fromEpochMilliseconds(
     parsedDate.getTime(),
   ).toZonedDateTimeISO(offset);
