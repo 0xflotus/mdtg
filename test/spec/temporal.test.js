@@ -1,6 +1,8 @@
+import { Temporal as TemporalPolyfill } from "@js-temporal/polyfill";
 import { describe, expect, it } from "vitest";
 import { formatTemporalMDTG, parseTemporalMDTG } from "../../src/index.js";
 
+globalThis.Temporal ??= TemporalPolyfill;
 const Temporal = globalThis.Temporal;
 
 describe.skipIf(!Temporal)("Temporal MDTG API", () => {
