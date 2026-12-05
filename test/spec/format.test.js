@@ -17,8 +17,17 @@ describe("formatMDTG()", () => {
     [{ form: "unknown" }, "12115530Zaug24"],
     [{ form: "short", timezone: "Y" }, "112355Y"],
     [{ form: "short", timezone: "y" }, "112355Y"],
+    [{ timezone: "K" }, "12215530Kaug24"],
+    [{ timezone: "L" }, "12225530Laug24"],
+    [{ timezone: "M" }, "12235530Maug24"],
   ])("formats %o as %s", (options, expected) => {
     expect(formatMDTG(date, options)).toBe(expected);
+  });
+
+  it("formats J using the host's local time", () => {
+    const localDate = new Date(2024, 7, 12, 11, 55, 30);
+
+    expect(formatMDTG(localDate, { timezone: "J" })).toBe("12115530Jaug24");
   });
 
   it("uses the current date by default", () => {

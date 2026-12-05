@@ -23,6 +23,10 @@ formatMDTG(date); // "12115530Zaug24" (extended by default)
 const value = formatMDTG(date, { timezone: "A" }); // "12125530Aaug24"
 parseMDTG(value).toISOString(); // "2024-08-12T11:55:30.000Z"
 
+// J uses the host's local time; K is UTC+10.
+formatMDTG(date, { timezone: "J" }); // time and date in the host's local zone
+formatMDTG(date, { timezone: "K" }); // "12215530Kaug24"
+
 parseMDTG("121155Zaug24").toISOString(); // "2024-08-12T11:55:00.000Z"
 parseMDTG("121155Z"); // month and year are current UTC month/year
 ```
@@ -37,10 +41,11 @@ For further documentation, please visit [this link](https://0xflotus.github.io/m
 
 Converts a valid `Date` to a date-time group. `date` defaults to the current
 date. `options.form` is `"short"`, `"standard"`, or `"extended"` (the default).
-`options.timezone` accepts the NATO time-zone letters `A` through `Z`;
-lowercase letters are accepted and unknown values default to `Z`. The timezone
-letter determines the displayed local time; parsing converts it back to a UTC
-`Date`.
+`options.timezone` accepts military time-zone letters: `A`–`I` are UTC+1
+through UTC+9, `J` is the host's local time, `K`–`M` are UTC+10 through UTC+12,
+`N`–`Y` are UTC−1 through UTC−12, and `Z` is UTC. Lowercase letters are
+accepted and unknown values default to `Z`. Parsing converts the time back to
+a `Date`; with `J`, the host's local time zone is used.
 
 ```js
 formatMDTG(new Date(Date.UTC(2024, 7, 12, 11, 55, 30)), {
@@ -87,8 +92,9 @@ unavailable throws an `Error`.
 
 `formatTemporalMDTG` accepts `Temporal.PlainDate`, `Temporal.PlainDateTime`, or
 `Temporal.ZonedDateTime`. A `PlainDate` is formatted at midnight UTC. A
-`PlainDateTime` uses the `timezone` option (a NATO letter, defaulting to `Z`)
-for its wall-clock time. A `ZonedDateTime` uses its own wall-clock time and
+`PlainDateTime` uses the `timezone` option (a military time-zone letter,
+defaulting to `Z`) for its wall-clock time. `J` uses the host's local time
+zone. A `ZonedDateTime` uses its own wall-clock time and
 offset; the offset must be a whole number of hours supported by an MDTG
 timezone letter.
 
@@ -113,10 +119,11 @@ parseTemporalMDTG("121155Zaug24", { type: "plainDate" }).toString();
 Parsing requires `type`: `"plainDate"`, `"plainDateTime"`, or
 `"zonedDateTime"`. The returned `PlainDate` discards the MDTG time and zone;
 `PlainDateTime` retains the wall-clock date/time but discards the zone. A
-`ZonedDateTime` uses the fixed offset represented by the MDTG timezone letter.
-For short values, `referenceDate` can be a `Temporal.PlainDate`; if omitted,
-the current UTC month and year are used. Temporal-specific tests are skipped
-when the runtime does not provide `globalThis.Temporal`.
+`ZonedDateTime` uses the fixed offset represented by its MDTG timezone letter,
+except for `J`, which uses the host's local time zone. For short values,
+`referenceDate` can be a `Temporal.PlainDate`; if omitted, the current UTC
+month and year are used. Temporal-specific tests are skipped when the runtime
+does not provide `globalThis.Temporal`.
 
 #### Format checks
 
