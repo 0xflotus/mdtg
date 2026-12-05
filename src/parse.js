@@ -10,6 +10,26 @@ import {
 
 const parseInteger = (input) => Number.parseInt(input, 10);
 
+const createDateTime = (year, month, day, hours, minutes, seconds, timezone) => {
+  if (timezone !== "J") {
+    return new Date(Date.UTC(year, month, day, hours + OFFSETS[timezone], minutes, seconds));
+  }
+
+  const date = new Date(year, month, day, hours, minutes, seconds);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month ||
+    date.getDate() !== day ||
+    date.getHours() !== hours ||
+    date.getMinutes() !== minutes ||
+    date.getSeconds() !== seconds
+  ) {
+    throw new RangeError("Invalid MDTG date or time");
+  }
+
+  return date;
+};
+
 const parseShort = (value, referenceDate) => {
   const day = parseInteger(value.slice(0, 2));
   const hours = parseInteger(value.slice(2, 4));
@@ -25,10 +45,15 @@ const parseShort = (value, referenceDate) => {
     minutes,
   });
 
-  const result = new Date(referenceDate);
-  result.setUTCDate(day);
-  result.setUTCHours(hours + OFFSETS[timezone], minutes, 0, 0);
-  return result;
+  return createDateTime(
+    referenceDate.getUTCFullYear(),
+    referenceDate.getUTCMonth(),
+    day,
+    hours,
+    minutes,
+    0,
+    timezone,
+  );
 };
 
 const parseWithMonth = (value, { hasSeconds, timezoneIndex, monthStart }) => {
@@ -49,10 +74,7 @@ const parseWithMonth = (value, { hasSeconds, timezoneIndex, monthStart }) => {
     seconds,
   });
 
-  const dateParts = [year, month, day, hours + OFFSETS[timezone], minutes];
-  if (seconds !== undefined) dateParts.push(seconds);
-
-  return new Date(Date.UTC(...dateParts));
+  return createDateTime(year, month, day, hours, minutes, seconds ?? 0, timezone);
 };
 
 export const parseMDTG = (value, { referenceDate = new Date() } = {}) => {

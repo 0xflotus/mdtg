@@ -9,6 +9,7 @@ describe.skipIf(!Temporal)("Temporal MDTG API", () => {
       ? [
           [Temporal.PlainDate.from("2024-08-12"), {}, "12000000Zaug24"],
           [Temporal.PlainDateTime.from("2024-08-12T11:55:30"), { timezone: "A" }, "12115530Aaug24"],
+          [Temporal.PlainDateTime.from("2024-08-12T11:55:30"), { timezone: "J" }, "12115530Jaug24"],
           [Temporal.ZonedDateTime.from("2024-08-12T11:55:30+01:00[+01:00]"), {}, "12115530Aaug24"],
         ]
       : [],
