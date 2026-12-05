@@ -40,7 +40,10 @@ date. `options.form` is `"short"`, `"standard"`, or `"extended"` (the default).
 `options.timezone` accepts the NATO time-zone letters `A` through `Z`;
 lowercase letters are accepted and unknown values default to `Z`. The timezone
 letter determines the displayed local time; parsing converts it back to a UTC
-`Date`.
+`Date`. The `standard` and `extended` forms throw a `RangeError` if the
+displayed year (after applying the timezone) is outside `2000`–`2099`, because
+those forms encode only two year digits. The `short` form has no year and is
+not subject to this limit.
 
 ```js
 formatMDTG(new Date(Date.UTC(2024, 7, 12, 11, 55, 30)), {
