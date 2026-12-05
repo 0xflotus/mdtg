@@ -58,6 +58,11 @@ export const formatMDTG = (date = new Date(), { form, timezone: timezoneInput } 
   const timezone = validateTimezone(timezoneInput);
   const adjustedDate =
     timezone === "J" ? createLocalDate(date) : createDateWithOffset(date, OFFSETS[timezone]);
+  const adjustedYear = adjustedDate.getUTCFullYear();
+
+  if (form !== FORM.SHORT && (adjustedYear < 2000 || adjustedYear > 2099)) {
+    throw new RangeError("MDTG year must be between 2000 and 2099");
+  }
 
   switch (form) {
     case FORM.SHORT:

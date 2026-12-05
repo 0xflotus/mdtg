@@ -17,7 +17,10 @@ Accepts `Temporal.PlainDate`, `Temporal.PlainDateTime`, or
 `PlainDateTime` uses the `timezone` option (a NATO letter, defaulting to `Z`)
 for its wall-clock time. `J` uses the host's local time zone. A
 `ZonedDateTime` uses its own wall-clock time and offset; the offset must be a
-whole number of hours supported by an MDTG timezone letter.
+whole number of hours supported by an MDTG timezone letter. Like `formatMDTG`,
+`formatTemporalMDTG` throws a `RangeError` for `standard` and `extended` forms
+when the displayed year (after applying the timezone) is outside `2000`–`2099`.
+The `short` form has no year and is not subject to this limit.
 
 ```js
 import { formatTemporalMDTG } from "mdtg";

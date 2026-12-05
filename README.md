@@ -45,7 +45,10 @@ date. `options.form` is `"short"`, `"standard"`, or `"extended"` (the default).
 through UTC+9, `J` is the host's local time, `K`–`M` are UTC+10 through UTC+12,
 `N`–`Y` are UTC−1 through UTC−12, and `Z` is UTC. Lowercase letters are
 accepted and unknown values default to `Z`. Parsing converts the time back to
-a `Date`; with `J`, the host's local time zone is used.
+a `Date`; with `J`, the host's local time zone is used. The `standard` and
+`extended` forms throw a `RangeError` if the displayed year (after applying the
+timezone) is outside `2000`–`2099`, because those forms encode only two year
+digits. The `short` form has no year and is not subject to this limit.
 
 ```js
 formatMDTG(new Date(Date.UTC(2024, 7, 12, 11, 55, 30)), {
