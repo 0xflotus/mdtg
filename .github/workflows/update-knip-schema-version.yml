@@ -84,6 +84,6 @@ jobs:
         uses: peter-evans/create-pull-request@v8.1.4
         with:
           branch: chore/update-knip-schema
-          commit-message: chore: update knip schema version to v${{ steps.update.outputs.version }}
-          title: chore: update knip schema version to v${{ steps.update.outputs.version }}
-          body: Updates the Knip schema URL to match the installed Knip version.
+          commit-message: "chore: update knip schema version to v${{ steps.update.outputs.version }}"
+          title: "chore: update knip schema version to v${{ steps.update.outputs.version }}"
+          body: "Updates the Knip schema URL to match the installed Knip version."
