@@ -1,0 +1,89 @@
+name: Update Knip schema
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - package.json
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-knip-schema:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Update Knip schema version
+        id: update
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+
+            let npmOutput;
+
+            try {
+              npmOutput = execFileSync(
+                'npm',
+                ['ls', 'knip', '--json', '--depth=0'],
+                { encoding: 'utf8' }
+              );
+            } catch (error) {
+              core.setFailed(`Could not determine the installed Knip version: ${error.message}`);
+              return;
+            }
+
+            const installedVersion = JSON.parse(npmOutput)
+              .dependencies?.knip?.version;
+
+            if (!installedVersion) {
+              core.setFailed('Knip is not installed as a root dependency.');
+              return;
+            }
+
+            const file = 'knip.json';
+            const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const match = config.$schema?.match(
+              /^https:\/\/unpkg\.com\/knip@([^/]+)\/schema\.json$/
+            );
+
+            if (!match) {
+              core.setFailed("Could not read the Knip version from knip.json's $schema URL.");
+              return;
+            }
+
+            if (match[1] === installedVersion) {
+              core.info(`Knip schema is already up to date (${installedVersion}).`);
+              core.setOutput('changed', 'false');
+              return;
+            }
+
+            config.$schema = `https://unpkg.com/knip@${installedVersion}/schema.json`;
+            fs.writeFileSync(file, JSON.stringify(config, null, 2) + '\n');
+
+            core.setOutput('changed', 'true');
+            core.setOutput('version', installedVersion);
+            core.info(`Updated Knip schema from ${match[1]} to ${installedVersion}.`);
+
+      - name: Format files
+        if: steps.update.outputs.changed == 'true'
+        run: npm run format -- --write
+
+      - name: Create pull request
+        if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8.1.4
+        with:
+          branch: chore/update-knip-schema
+          commit-message: chore: update knip schema version to v${{ steps.update.outputs.version }}
+          title: chore: update knip schema version to v${{ steps.update.outputs.version }}
+          body: Updates the Knip schema URL to match the installed Knip version.
