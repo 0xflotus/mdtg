@@ -15,16 +15,13 @@ permissions:
 jobs:
   update-knip-schema:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v7
-
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install dependencies
-        run: npm ci
-
+        run: npm clean-install
       - name: Update Knip schema version
         id: update
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require('fs');
@@ -74,14 +71,12 @@ jobs:
             core.setOutput('changed', 'true');
             core.setOutput('version', installedVersion);
             core.info(`Updated Knip schema from ${match[1]} to ${installedVersion}.`);
-
       - name: Format files
         if: steps.update.outputs.changed == 'true'
         run: npm run format -- --write
-
       - name: Create pull request
         if: steps.update.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8.1.4
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: chore/update-knip-schema
           commit-message: "chore: update knip schema version to v${{ steps.update.outputs.version }}"
