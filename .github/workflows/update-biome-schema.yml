@@ -1,0 +1,43 @@
+name: Migrate Biome config
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - package.json
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies
+        run: npm clean-install
+      - name: Migrate Biome configuration
+        run: npx biome migrate --write
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: chore/biome-migrate
+          delete-branch: true
+          title: "chore: migrate Biome configuration"
+          commit-message: "chore: migrate Biome configuration"
+          body: |
+            Updates the Biome configuration by running `biome migrate --write`.
+          add-paths: |
+            biome.json
+            biome.jsonc
+            **/biome.json
+            **/biome.jsonc
