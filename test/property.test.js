@@ -1,4 +1,12 @@
-import { assert, constantFrom, date, integer, property, record } from "fast-check";
+import {
+  assert,
+  constantFrom,
+  date,
+  integer,
+  interruptAfterTimeLimit,
+  property,
+  record,
+} from "fast-check";
 import { describe, expect, it } from "vitest";
 import { formatMDTG, parseMDTG } from "../src/index.js";
 
@@ -22,7 +30,12 @@ describe("MDTG format/parse round trips", () => {
 
         expect(parsed).toEqual(expectedDate);
       }),
-      { verbose: true, numRuns: 100000, interruptAfterTimeLimit: 10000, endOnFailure: true },
+      {
+        verbose: true,
+        numRuns: 100000,
+        plugins: [interruptAfterTimeLimit(10000)],
+        endOnFailure: true,
+      },
     );
   });
 
@@ -40,7 +53,12 @@ describe("MDTG format/parse round trips", () => {
 
         expect(parsed).toEqual(expectedDate);
       }),
-      { verbose: true, numRuns: 100000, interruptAfterTimeLimit: 10000, endOnFailure: true },
+      {
+        verbose: true,
+        numRuns: 100000,
+        plugins: [interruptAfterTimeLimit(10000)],
+        endOnFailure: true,
+      },
     );
   });
 
@@ -84,7 +102,12 @@ describe("MDTG format/parse round trips", () => {
 
         expect(parsed).toEqual(expectedDate);
       }),
-      { verbose: true, numRuns: 100000, interruptAfterTimeLimit: 10000, endOnFailure: true },
+      {
+        verbose: true,
+        numRuns: 100000,
+        endOnFailure: true,
+        plugins: [interruptAfterTimeLimit(10000)],
+      },
     );
   });
 });
