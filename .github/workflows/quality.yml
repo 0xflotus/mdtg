@@ -20,10 +20,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node.js and install dependencies
         uses: ./.github/actions/setup-node-deps
-      - name: Check format
-        run: npm run format && npm run prettier
-      - name: Lint
-        run: npm run lint
+      - name: Check formatting and lint
+        uses: ./.github/actions/check-code-quality
+        with:
+          format: "true"
+          lint: "true"
       - name: Test with coverage
         run: npm run coverage
       - name: Pack package
