@@ -1,7 +1,40 @@
+# Repository and editor metadata
 .git
+.github
+.gitignore
+.gitattributes
+.vscode
+.devcontainer
+.idea
+
+# Dependencies
 node_modules
 **/node_modules
+.npm
+.yarn
+
+# Build and generated output
+coverage
+**/coverage
+reports
 docs/build
 docs/.docusaurus
 docs/playwright-report
 docs/test-results
+
+# Tests that are not required to build the documentation
+docs/e2e
+docs/hurl
+docs/k6
+
+# Local configuration and secrets
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
