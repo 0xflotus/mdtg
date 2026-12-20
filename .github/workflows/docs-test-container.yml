@@ -12,37 +12,16 @@ permissions:
 
 jobs:
   test-container:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    name: Documentation E2E Tests (Container, ${{ matrix.browser }})
     strategy:
       fail-fast: false
       matrix:
         browser:
           - chromium
           - firefox
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node.js and install documentation dependencies
-        uses: ./.github/actions/setup-node-deps
-        with:
-          cache-dependency-path: docs/package-lock.json
-          working-directory: docs
-      - name: Build documentation image
-        run: docker build --file docs/Dockerfile --tag mdtg-docs .
-      - name: Start documentation container
-        run: docker run --detach --rm --name mdtg-docs --publish 3000:80 mdtg-docs
-      - name: Wait for documentation site
-        run: |
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:3000/mdtg/ > /dev/null; then
-              exit 0
-            fi
-            sleep 2
-          done
-          docker logs mdtg-docs
-          exit 1
-      - name: Install Playwright browser [${{ matrix.browser }}]
-        run: npm exec --prefix docs -- playwright install --with-deps ${{ matrix.browser }}
-      - name: Run documentation tests
-        run: BASE_URL=http://127.0.0.1:3000/mdtg/ npm run test:e2e --prefix docs -- --project=${{ matrix.browser }}
+    uses: ./.github/workflows/docs-e2e.yml
+    with:
+      base-url: http://127.0.0.1:3000/mdtg/
+      browser: ${{ matrix.browser }}
+      container: true
+      timeout-minutes: 30
