@@ -8,12 +8,16 @@ on:
       - CodeQL
       - Documentation
       - Documentation E2E Tests
+      - Documentation E2E Tests (Reusable)
       - Documentation E2E Tests (Container)
       - Test Coverage
       - Integration Tests
+      - k6 Test
       - Knip
+      - Migrate Biome config
       - Mutation Testing
       - Quality
+      - Update Knip schema
       - Test
     types:
       - completed
