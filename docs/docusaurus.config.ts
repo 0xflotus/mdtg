@@ -41,7 +41,9 @@ const config: Config = {
 
   themeConfig: {
     colorMode: {
-      respectPrefersColorScheme: true,
+      defaultMode: "light",
+      respectPrefersColorScheme: false,
+      disableSwitch: true,
     },
     navbar: {
       title: "MDTG",
@@ -55,6 +57,10 @@ const config: Config = {
         {
           href: "https://github.com/0xflotus/mdtg",
           label: "GitHub",
+          position: "right",
+        },
+        {
+          type: "custom-highContrastTheme",
           position: "right",
         },
       ],

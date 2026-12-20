@@ -129,6 +129,109 @@ test.describe("Route: docs/api/format-checks", () => {
 
 test.describe("Styling", () => {
   test.describe("Colors", () => {
+    test("cycles between Light, Dark and High Contrast themes", async ({ page }) => {
+      await page.goto("docs/intro");
+      await page.evaluate(() => localStorage.removeItem("mdtg-docs-theme"));
+      await page.reload();
+
+      await page.getByRole("button", { name: /Theme: Light/ }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      await expect(page.locator("html")).not.toHaveAttribute("data-mdtg-theme");
+
+      await page.getByRole("button", { name: /Theme: Dark/ }).click();
+
+      await expect(page.locator("html")).toHaveAttribute("data-mdtg-theme", "high-contrast");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+      const darkPalette = await page.locator("html").evaluate((element) => {
+        const styles = getComputedStyle(element);
+
+        return {
+          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
+          dark: styles.getPropertyValue("--ifm-color-primary-dark").trim(),
+          darker: styles.getPropertyValue("--ifm-color-primary-darker").trim(),
+          darkest: styles.getPropertyValue("--ifm-color-primary-darkest").trim(),
+          light: styles.getPropertyValue("--ifm-color-primary-light").trim(),
+          lighter: styles.getPropertyValue("--ifm-color-primary-lighter").trim(),
+          lightest: styles.getPropertyValue("--ifm-color-primary-lightest").trim(),
+          background: styles.getPropertyValue("--ifm-background-color").trim(),
+          surface: styles.getPropertyValue("--ifm-background-surface-color").trim(),
+          foreground: styles.getPropertyValue("--ifm-font-color-base").trim(),
+          link: styles.getPropertyValue("--ifm-link-color").trim(),
+        };
+      });
+
+      expect(darkPalette).toEqual({
+        primary: "#71b7ff",
+        dark: "#409eff",
+        darker: "#1f6feb",
+        darkest: "#1168d3",
+        light: "#91cbff",
+        lighter: "#b6d8ff",
+        lightest: "#dbeeff",
+        background: "#0a0c10",
+        surface: "#151b23",
+        foreground: "#f0f3f6",
+        link: "#71b7ff",
+      });
+      await expect(
+        page.getByRole("link", {
+          name: "military date-time groups",
+          exact: true,
+        }),
+      ).toHaveCSS("color", "rgb(113, 183, 255)");
+
+      await page.getByRole("button", { name: /Theme: High Contrast/ }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+      await expect(page.locator("html")).not.toHaveAttribute("data-mdtg-theme");
+    });
+
+    test("uses the High Contrast light palette", async ({ page }) => {
+      await page.goto("docs/intro");
+      await page.locator("html").evaluate((element) => {
+        element.setAttribute("data-theme", "light");
+        element.setAttribute("data-mdtg-theme", "high-contrast");
+      });
+
+      const palette = await page.locator("html").evaluate((element) => {
+        const styles = getComputedStyle(element);
+
+        return {
+          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
+          dark: styles.getPropertyValue("--ifm-color-primary-dark").trim(),
+          darker: styles.getPropertyValue("--ifm-color-primary-darker").trim(),
+          darkest: styles.getPropertyValue("--ifm-color-primary-darkest").trim(),
+          light: styles.getPropertyValue("--ifm-color-primary-light").trim(),
+          lighter: styles.getPropertyValue("--ifm-color-primary-lighter").trim(),
+          lightest: styles.getPropertyValue("--ifm-color-primary-lightest").trim(),
+          background: styles.getPropertyValue("--ifm-background-color").trim(),
+          surface: styles.getPropertyValue("--ifm-background-surface-color").trim(),
+          foreground: styles.getPropertyValue("--ifm-font-color-base").trim(),
+          link: styles.getPropertyValue("--ifm-link-color").trim(),
+        };
+      });
+
+      expect(palette).toEqual({
+        primary: "#0349b4",
+        dark: "#023b95",
+        darker: "#022f75",
+        darkest: "#022363",
+        light: "#0969da",
+        lighter: "#1f6feb",
+        lightest: "#54aeff",
+        background: "#fff",
+        surface: "#f6f8fa",
+        foreground: "#0a0c10",
+        link: "#0349b4",
+      });
+      await expect(
+        page.getByRole("link", {
+          name: "military date-time groups",
+          exact: true,
+        }),
+      ).toHaveCSS("color", "rgb(3, 73, 180)");
+    });
+
     test.describe("Light mode", () => {
       test("uses the configured green primary palette", async ({ page }) => {
         await page.emulateMedia({ colorScheme: "light" });
