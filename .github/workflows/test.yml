@@ -20,7 +20,9 @@ jobs:
         with:
           check-latest: true
       - name: Check format
-        run: npm run format && npm run prettier
+        uses: ./.github/actions/check-code-quality
+        with:
+          format: "true"
   lint:
     name: Linting
     needs: format
@@ -34,7 +36,9 @@ jobs:
         with:
           check-latest: true
       - name: Lint
-        run: npm run lint
+        uses: ./.github/actions/check-code-quality
+        with:
+          lint: "true"
   test:
     name: Testing
     needs: lint
