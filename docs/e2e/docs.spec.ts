@@ -129,17 +129,31 @@ test.describe("Route: docs/api/format-checks", () => {
 
 test.describe("Styling", () => {
   test.describe("Colors", () => {
-    test("cycles between Light, Dark and High Contrast themes", async ({ page }) => {
+    test("cycles between Light, High Contrast Light, Dark and High Contrast Dark themes", async ({
+      page,
+    }) => {
       await page.goto("docs/intro");
       await page.evaluate(() => localStorage.removeItem("mdtg-docs-theme"));
       await page.reload();
 
       await page.getByRole("button", { name: /Theme: Light/ }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+      await expect(page.locator("html")).toHaveAttribute("data-mdtg-theme", "high-contrast");
+
+      const highContrastLight = await page.locator("html").evaluate((element) => {
+        const styles = getComputedStyle(element);
+        return {
+          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
+          background: styles.getPropertyValue("--ifm-background-color").trim(),
+        };
+      });
+      expect(highContrastLight).toEqual({ primary: "#0349b4", background: "#fff" });
+
+      await page.getByRole("button", { name: /Theme: High Contrast \(Light\)/ }).click();
       await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
       await expect(page.locator("html")).not.toHaveAttribute("data-mdtg-theme");
 
       await page.getByRole("button", { name: /Theme: Dark/ }).click();
-
       await expect(page.locator("html")).toHaveAttribute("data-mdtg-theme", "high-contrast");
       await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
@@ -181,7 +195,7 @@ test.describe("Styling", () => {
         }),
       ).toHaveCSS("color", "rgb(113, 183, 255)");
 
-      await page.getByRole("button", { name: /Theme: High Contrast/ }).click();
+      await page.getByRole("button", { name: /Theme: High Contrast \(Dark\)/ }).click();
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
       await expect(page.locator("html")).not.toHaveAttribute("data-mdtg-theme");
     });
