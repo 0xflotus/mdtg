@@ -38,6 +38,8 @@ jobs:
     needs: build
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       pages: write
       id-token: write
@@ -50,3 +52,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  post-deploy-smoke:
+    needs: deploy
+    name: Post-deployment documentation smoke test
+    uses: ./.github/workflows/docs-e2e.yml
+    with:
+      base-url: ${{ needs.deploy.outputs.page_url }}
+      browser: chromium
+      smoke-only: true

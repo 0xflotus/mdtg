@@ -21,6 +21,11 @@ on:
         required: false
         default: 30
         type: number
+      smoke-only:
+        description: Run only tests tagged with @smoke
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -62,7 +67,7 @@ jobs:
         run: npm exec --prefix docs -- playwright install --with-deps ${{ inputs.browser }}
       - name: Run documentation E2E tests (${{ inputs.browser }})
         id: playwright-tests
-        run: npm run test:e2e --prefix docs -- --project=${{ inputs.browser }}
+        run: npm run test:e2e --prefix docs -- --project=${{ inputs.browser }} ${{ inputs.smoke-only && '--grep @smoke' || '' }}
       - name: Upload Playwright traces (${{ inputs.browser }})
         if: failure() && steps.playwright-tests.outcome == 'failure'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
