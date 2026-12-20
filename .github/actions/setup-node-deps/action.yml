@@ -1,0 +1,40 @@
+name: Setup Node.js and install dependencies
+description: Set up Node.js with npm caching and install dependencies with npm clean-install
+
+inputs:
+  node-version:
+    description: Node.js version to install; overrides node-version-file when provided
+    required: false
+    default: ""
+  node-version-file:
+    description: File containing the Node.js version
+    required: false
+    default: .nvmrc
+  cache-dependency-path:
+    description: Lockfile path used to calculate the npm cache key
+    required: false
+    default: ""
+  check-latest:
+    description: Check for the latest available version matching the requested version
+    required: false
+    default: "false"
+  working-directory:
+    description: Directory in which to install npm dependencies
+    required: false
+    default: .
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && inputs.node-version-file || '' }}
+        cache: npm
+        cache-dependency-path: ${{ inputs.cache-dependency-path }}
+        check-latest: ${{ inputs.check-latest }}
+    - name: Install dependencies
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm clean-install

@@ -13,14 +13,12 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node.js and install dependencies
+        uses: ./.github/actions/setup-node-deps
         with:
-          node-version-file: .nvmrc
-          cache: npm
           check-latest: true
-      - run: npm clean-install
       - name: Check format
         run: npm run format && npm run prettier
   lint:
@@ -29,14 +27,12 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node.js and install dependencies
+        uses: ./.github/actions/setup-node-deps
         with:
-          node-version-file: .nvmrc
-          cache: npm
           check-latest: true
-      - run: npm clean-install
       - name: Lint
         run: npm run lint
   test:
@@ -69,12 +65,12 @@ jobs:
         node-version: [24, 25, 26, 27-nightly, current, lts/*, latest, lts/krypton, lts/lithium]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node.js and install dependencies
+        uses: ./.github/actions/setup-node-deps
         with:
           node-version: ${{ matrix.node-version }}
           check-latest: true
-          cache: npm
-      - run: npm clean-install
-      - run: npm run test
+      - name: Run tests
+        run: npm run test
