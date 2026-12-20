@@ -1,6 +1,6 @@
 {
   "name": "mdtg",
-  "version": "6.2.4",
+  "version": "6.3.0",
   "main": "src/index.js",
   "types": "src/index.d.ts",
   "type": "module",
