@@ -12,27 +12,16 @@ on:
 permissions:
   contents: read
 
-env:
-  BASE_URL: https://0xflotus.github.io/mdtg/
-
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Documentation E2E Tests (${{ matrix.browser }})
     strategy:
       fail-fast: false
       matrix:
         browser:
           - chromium
           - firefox
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node.js and install documentation dependencies
-        uses: ./.github/actions/setup-node-deps
-        with:
-          cache-dependency-path: docs/package-lock.json
-          working-directory: docs
-      - name: Install Playwright browser [${{ matrix.browser }}]
-        run: npm exec --prefix docs -- playwright install --with-deps ${{ matrix.browser }}
-      - name: Run documentation tests
-        run: BASE_URL=${{ env.BASE_URL }} npm run test:e2e --prefix docs -- --project=${{ matrix.browser }}
+    uses: ./.github/workflows/docs-e2e.yml
+    with:
+      base-url: https://0xflotus.github.io/mdtg/
+      browser: ${{ matrix.browser }}
