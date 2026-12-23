@@ -143,11 +143,11 @@ test.describe("Styling", () => {
       const highContrastLight = await page.locator("html").evaluate((element) => {
         const styles = getComputedStyle(element);
         return {
-          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
           background: styles.getPropertyValue("--ifm-background-color").trim(),
+          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
         };
       });
-      expect(highContrastLight).toEqual({ primary: "#0349b4", background: "#fff" });
+      expect(highContrastLight).toEqual({ background: "#fff", primary: "#0349b4" });
 
       await page.getByRole("button", { name: /Theme: High Contrast \(Light\)/ }).click();
       await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -161,37 +161,37 @@ test.describe("Styling", () => {
         const styles = getComputedStyle(element);
 
         return {
-          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
+          background: styles.getPropertyValue("--ifm-background-color").trim(),
           dark: styles.getPropertyValue("--ifm-color-primary-dark").trim(),
           darker: styles.getPropertyValue("--ifm-color-primary-darker").trim(),
           darkest: styles.getPropertyValue("--ifm-color-primary-darkest").trim(),
+          foreground: styles.getPropertyValue("--ifm-font-color-base").trim(),
           light: styles.getPropertyValue("--ifm-color-primary-light").trim(),
           lighter: styles.getPropertyValue("--ifm-color-primary-lighter").trim(),
           lightest: styles.getPropertyValue("--ifm-color-primary-lightest").trim(),
-          background: styles.getPropertyValue("--ifm-background-color").trim(),
-          surface: styles.getPropertyValue("--ifm-background-surface-color").trim(),
-          foreground: styles.getPropertyValue("--ifm-font-color-base").trim(),
           link: styles.getPropertyValue("--ifm-link-color").trim(),
+          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
+          surface: styles.getPropertyValue("--ifm-background-surface-color").trim(),
         };
       });
 
       expect(darkPalette).toEqual({
-        primary: "#71b7ff",
+        background: "#0a0c10",
         dark: "#409eff",
         darker: "#1f6feb",
         darkest: "#1168d3",
+        foreground: "#f0f3f6",
         light: "#91cbff",
         lighter: "#b6d8ff",
         lightest: "#dbeeff",
-        background: "#0a0c10",
-        surface: "#151b23",
-        foreground: "#f0f3f6",
         link: "#71b7ff",
+        primary: "#71b7ff",
+        surface: "#151b23",
       });
       await expect(
         page.getByRole("link", {
-          name: "military date-time groups",
           exact: true,
+          name: "military date-time groups",
         }),
       ).toHaveCSS("color", "rgb(113, 183, 255)");
 
@@ -211,37 +211,37 @@ test.describe("Styling", () => {
         const styles = getComputedStyle(element);
 
         return {
-          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
+          background: styles.getPropertyValue("--ifm-background-color").trim(),
           dark: styles.getPropertyValue("--ifm-color-primary-dark").trim(),
           darker: styles.getPropertyValue("--ifm-color-primary-darker").trim(),
           darkest: styles.getPropertyValue("--ifm-color-primary-darkest").trim(),
+          foreground: styles.getPropertyValue("--ifm-font-color-base").trim(),
           light: styles.getPropertyValue("--ifm-color-primary-light").trim(),
           lighter: styles.getPropertyValue("--ifm-color-primary-lighter").trim(),
           lightest: styles.getPropertyValue("--ifm-color-primary-lightest").trim(),
-          background: styles.getPropertyValue("--ifm-background-color").trim(),
-          surface: styles.getPropertyValue("--ifm-background-surface-color").trim(),
-          foreground: styles.getPropertyValue("--ifm-font-color-base").trim(),
           link: styles.getPropertyValue("--ifm-link-color").trim(),
+          primary: styles.getPropertyValue("--ifm-color-primary").trim(),
+          surface: styles.getPropertyValue("--ifm-background-surface-color").trim(),
         };
       });
 
       expect(palette).toEqual({
-        primary: "#0349b4",
+        background: "#fff",
         dark: "#023b95",
         darker: "#022f75",
         darkest: "#022363",
+        foreground: "#0a0c10",
         light: "#0969da",
         lighter: "#1f6feb",
         lightest: "#54aeff",
-        background: "#fff",
-        surface: "#f6f8fa",
-        foreground: "#0a0c10",
         link: "#0349b4",
+        primary: "#0349b4",
+        surface: "#f6f8fa",
       });
       await expect(
         page.getByRole("link", {
-          name: "military date-time groups",
           exact: true,
+          name: "military date-time groups",
         }),
       ).toHaveCSS("color", "rgb(3, 73, 180)");
     });
@@ -255,29 +255,29 @@ test.describe("Styling", () => {
           const styles = getComputedStyle(element);
 
           return {
-            primary: styles.getPropertyValue("--ifm-color-primary").trim(),
             dark: styles.getPropertyValue("--ifm-color-primary-dark").trim(),
             darker: styles.getPropertyValue("--ifm-color-primary-darker").trim(),
             darkest: styles.getPropertyValue("--ifm-color-primary-darkest").trim(),
             light: styles.getPropertyValue("--ifm-color-primary-light").trim(),
             lighter: styles.getPropertyValue("--ifm-color-primary-lighter").trim(),
             lightest: styles.getPropertyValue("--ifm-color-primary-lightest").trim(),
+            primary: styles.getPropertyValue("--ifm-color-primary").trim(),
           };
         });
 
         expect(palette).toEqual({
-          primary: "#2e8555",
           dark: "#29784c",
           darker: "#277148",
           darkest: "#205d3b",
           light: "#33925d",
           lighter: "#359962",
           lightest: "#3cad6e",
+          primary: "#2e8555",
         });
         await expect(
           page.getByRole("link", {
-            name: "military date-time groups",
             exact: true,
+            name: "military date-time groups",
           }),
         ).toHaveCSS("color", "rgb(46, 133, 85)");
       });
@@ -292,29 +292,29 @@ test.describe("Styling", () => {
           const styles = getComputedStyle(element);
 
           return {
-            primary: styles.getPropertyValue("--ifm-color-primary").trim(),
             dark: styles.getPropertyValue("--ifm-color-primary-dark").trim(),
             darker: styles.getPropertyValue("--ifm-color-primary-darker").trim(),
             darkest: styles.getPropertyValue("--ifm-color-primary-darkest").trim(),
             light: styles.getPropertyValue("--ifm-color-primary-light").trim(),
             lighter: styles.getPropertyValue("--ifm-color-primary-lighter").trim(),
             lightest: styles.getPropertyValue("--ifm-color-primary-lightest").trim(),
+            primary: styles.getPropertyValue("--ifm-color-primary").trim(),
           };
         });
 
         expect(palette).toEqual({
-          primary: "#25c2a0",
           dark: "#21af90",
           darker: "#1fa588",
           darkest: "#1a8870",
           light: "#29d5b0",
           lighter: "#32d8b4",
           lightest: "#4fddbf",
+          primary: "#25c2a0",
         });
         await expect(
           page.getByRole("link", {
-            name: "military date-time groups",
             exact: true,
+            name: "military date-time groups",
           }),
         ).toHaveCSS("color", "rgb(37, 194, 160)");
       });

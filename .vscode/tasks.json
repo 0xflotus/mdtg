@@ -1,87 +1,87 @@
 {
-  "version": "2.0.0",
   "tasks": [
     {
-      "label": "Tests: all",
-      "type": "npm",
-      "script": "test",
       "group": {
-        "kind": "test",
-        "isDefault": true
+        "isDefault": true,
+        "kind": "test"
       },
-      "problemMatcher": []
+      "label": "Tests: all",
+      "problemMatcher": [],
+      "script": "test",
+      "type": "npm"
     },
     {
+      "group": "test",
       "label": "Tests: Unit",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "test:unit",
-      "group": "test",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
+      "group": "test",
       "label": "Tests: Property",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "test:property",
-      "group": "test",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
+      "group": "test",
       "label": "Tests: Integration",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "test:integration",
-      "group": "test",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
+      "group": "test",
       "label": "Tests: Gherkin",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "test:gherkin",
-      "group": "test",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
+      "group": "test",
       "label": "Tests: Mutation",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "test:mutation",
-      "group": "test",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
-      "label": "Coverage",
-      "type": "npm",
-      "script": "coverage",
       "group": "test",
-      "problemMatcher": []
+      "label": "Coverage",
+      "problemMatcher": [],
+      "script": "coverage",
+      "type": "npm"
     },
     {
       "label": "Lint",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "lint",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
       "label": "Format",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "format",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
       "label": "Prettier: YAML",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "prettier",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
       "label": "Benchmark",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "bench",
-      "problemMatcher": []
+      "type": "npm"
     },
     {
       "label": "Knip",
-      "type": "npm",
+      "problemMatcher": [],
       "script": "knip",
-      "problemMatcher": []
+      "type": "npm"
     }
-  ]
+  ],
+  "version": "2.0.0"
 }

@@ -1,45 +1,5 @@
 {
-  "name": "mdtg",
-  "version": "6.3.2",
-  "main": "src/index.js",
-  "types": "src/index.d.ts",
-  "type": "module",
-  "exports": {
-    ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.js"
-    }
-  },
-  "engines": {
-    "node": ">=24.0.0",
-    "npm": ">=11.10.0"
-  },
-  "scripts": {
-    "bench": "vitest bench --run",
-    "coverage": "vitest run --coverage",
-    "format": "biome check .",
-    "format:docs": "biome check docs",
-    "knip": "knip",
-    "lint": "biome lint .",
-    "lint:docs": "biome lint docs",
-    "prettier": "prettier --check --print-width 120 \"**/*.yml\"",
-    "test": "vitest run",
-    "test:unit": "vitest run --project unit",
-    "test:property": "vitest run --project property",
-    "test:integration": "vitest run --project integration",
-    "test:gherkin": "vitest run --project behavior",
-    "test:mutation": "node node_modules/@systemfsoftware/stryker-js/dist/main.mjs run"
-  },
-  "keywords": [
-    "military",
-    "date",
-    "date time group",
-    "dtg",
-    "time"
-  ],
   "author": "0xflotus",
-  "homepage": "https://github.com/0xflotus/mdtg",
-  "license": "MIT",
   "description": "This package offers you methods to convert Date Objects to military date time group and vice versa",
   "devDependencies": {
     "@amiceli/vitest-cucumber": "8.0.1",
@@ -52,5 +12,45 @@
     "knip": "6.57.0",
     "prettier": "3.10.3",
     "vitest": "5.1.2"
-  }
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.10.0"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./src/index.d.ts"
+    }
+  },
+  "homepage": "https://github.com/0xflotus/mdtg",
+  "keywords": [
+    "military",
+    "date",
+    "date time group",
+    "dtg",
+    "time"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "mdtg",
+  "scripts": {
+    "bench": "vitest bench --run",
+    "coverage": "vitest run --coverage",
+    "format": "biome check .",
+    "format:docs": "biome check docs",
+    "knip": "knip",
+    "lint": "biome lint .",
+    "lint:docs": "biome lint docs",
+    "prettier": "prettier --check --print-width 120 \"**/*.yml\"",
+    "test": "vitest run",
+    "test:gherkin": "vitest run --project behavior",
+    "test:integration": "vitest run --project integration",
+    "test:mutation": "node node_modules/@systemfsoftware/stryker-js/dist/main.mjs run",
+    "test:property": "vitest run --project property",
+    "test:unit": "vitest run --project unit"
+  },
+  "type": "module",
+  "types": "src/index.d.ts",
+  "version": "6.3.2"
 }

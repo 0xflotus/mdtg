@@ -14,19 +14,6 @@ export const MONTHS = [
 ];
 
 export const OFFSETS = Object.freeze({
-  Y: 12,
-  X: 11,
-  W: 10,
-  V: 9,
-  U: 8,
-  T: 7,
-  S: 6,
-  R: 5,
-  Q: 4,
-  P: 3,
-  O: 2,
-  N: 1,
-  Z: 0,
   A: -1,
   B: -2,
   C: -3,
@@ -39,6 +26,19 @@ export const OFFSETS = Object.freeze({
   K: -10,
   L: -11,
   M: -12,
+  N: 1,
+  O: 2,
+  P: 3,
+  Q: 4,
+  R: 5,
+  S: 6,
+  T: 7,
+  U: 8,
+  V: 9,
+  W: 10,
+  X: 11,
+  Y: 12,
+  Z: 0,
 });
 
 export const SHORT_FORMAT_REGEX = /^[0-9]{6}[A-Z]$/i;

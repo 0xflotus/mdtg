@@ -2,12 +2,12 @@ import { check } from "k6";
 import http from "k6/http";
 
 export const options = {
-  vus: 1,
   iterations: 1,
   thresholds: {
     checks: ["rate>=0.75"],
     http_req_failed: ["rate<0.01"],
   },
+  vus: 1,
 };
 
 export default function () {

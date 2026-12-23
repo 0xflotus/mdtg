@@ -121,12 +121,12 @@ describe("MDTG semantic validation", () => {
 
 describe("date-time component validation", () => {
   const validDateTime = {
-    year: 2024,
-    month: 7,
     day: 12,
     hours: 11,
     minutes: 55,
+    month: 7,
     seconds: 30,
+    year: 2024,
   };
 
   it.each([
