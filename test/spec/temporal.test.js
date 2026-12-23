@@ -38,8 +38,8 @@ describe.skipIf(!Temporal)("Temporal MDTG API", () => {
 
   it("uses a Temporal.PlainDate as the reference date for short values", () => {
     const result = parseTemporalMDTG("011200Z", {
-      type: "plainDate",
       referenceDate: Temporal.PlainDate.from("2024-08-15"),
+      type: "plainDate",
     });
 
     expect(result.toString()).toBe("2024-08-01");

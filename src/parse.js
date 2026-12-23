@@ -38,11 +38,11 @@ const parseShort = (value, referenceDate) => {
   validateDate(referenceDate);
 
   validateDateTime({
-    year: referenceDate.getUTCFullYear(),
-    month: referenceDate.getUTCMonth(),
     day,
     hours,
     minutes,
+    month: referenceDate.getUTCMonth(),
+    year: referenceDate.getUTCFullYear(),
   });
 
   return createDateTime(
@@ -66,12 +66,12 @@ const parseWithMonth = (value, { hasSeconds, timezoneIndex, monthStart }) => {
   const year = 2000 + parseInteger(value.slice(monthStart + 3, monthStart + 5));
 
   validateDateTime({
-    year,
-    month,
     day,
     hours,
     minutes,
+    month,
     seconds,
+    year,
   });
 
   return createDateTime(year, month, day, hours, minutes, seconds ?? 0, timezone);
@@ -82,15 +82,15 @@ export const parseMDTG = (value, { referenceDate = new Date() } = {}) => {
   if (isStandardFormat(value)) {
     return parseWithMonth(value, {
       hasSeconds: false,
-      timezoneIndex: 6,
       monthStart: 7,
+      timezoneIndex: 6,
     });
   }
   if (isExtendedFormat(value)) {
     return parseWithMonth(value, {
       hasSeconds: true,
-      timezoneIndex: 8,
       monthStart: 9,
+      timezoneIndex: 8,
     });
   }
 

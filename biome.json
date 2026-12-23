@@ -1,9 +1,13 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on",
+        "useSortedKeys": "on"
+      }
+    },
+    "enabled": true
   },
   "files": {
     "ignoreUnknown": true
@@ -16,16 +20,15 @@
   },
   "javascript": {
     "formatter": {
+      "arrowParentheses": "always",
       "quoteStyle": "double",
       "semicolons": "always",
-      "trailingCommas": "all",
-      "arrowParentheses": "always"
+      "trailingCommas": "all"
     }
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended",
       "complexity": {
         "noExcessiveCognitiveComplexity": {
           "level": "error",
@@ -37,21 +40,19 @@
       "performance": {
         "noAccumulatingSpread": "error"
       },
+      "preset": "recommended",
       "security": {
         "noGlobalEval": "error"
       },
       "suspicious": {
-        "noExplicitAny": "error",
-        "noConsole": "error"
+        "noConsole": "error",
+        "noExplicitAny": "error"
       }
     }
   },
-  "assist": {
+  "vcs": {
+    "clientKind": "git",
     "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
+    "useIgnoreFile": true
   }
 }

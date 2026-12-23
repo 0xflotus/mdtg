@@ -3,56 +3,77 @@ import type { Config } from "@docusaurus/types";
 import { themes as prismThemes } from "prism-react-renderer";
 
 const config: Config = {
-  title: "MDTG",
-  tagline: "Convert dates to and from military date-time groups.",
+  baseUrl: "/mdtg/",
   future: {
     v4: true,
-  },
-  url: "https://0xflotus.github.io",
-  baseUrl: "/mdtg/",
-  organizationName: "0xflotus",
-  projectName: "mdtg",
-  onBrokenLinks: "throw",
-  markdown: {
-    hooks: {
-      onBrokenMarkdownLinks: "throw",
-    },
   },
   i18n: {
     defaultLocale: "en",
     locales: ["en"],
   },
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "throw",
+    },
+  },
+  onBrokenLinks: "throw",
+  organizationName: "0xflotus",
 
   presets: [
     [
       "classic",
       {
-        docs: {
-          sidebarPath: "./sidebars.ts",
-          editUrl: "https://github.com/0xflotus/mdtg/tree/main/docs/docs/",
-        },
         blog: false,
+        docs: {
+          editUrl: "https://github.com/0xflotus/mdtg/tree/main/docs/docs/",
+          sidebarPath: "./sidebars.ts",
+        },
         theme: {
           customCss: "./src/css/custom.css",
         },
       } satisfies Preset.Options,
     ],
   ],
+  projectName: "mdtg",
+  tagline: "Convert dates to and from military date-time groups.",
 
   themeConfig: {
     colorMode: {
       defaultMode: "light",
-      respectPrefersColorScheme: false,
       disableSwitch: true,
+      respectPrefersColorScheme: false,
+    },
+    footer: {
+      copyright: `Copyright © ${new Date().getFullYear()} 0xflotus. Built with Docusaurus.`,
+      links: [
+        {
+          items: [
+            {
+              label: "Getting started",
+              to: "/docs/intro",
+            },
+          ],
+          title: "Documentation",
+        },
+        {
+          items: [
+            {
+              href: "https://github.com/0xflotus/mdtg",
+              label: "GitHub",
+            },
+          ],
+          title: "Project",
+        },
+      ],
+      style: "dark",
     },
     navbar: {
-      title: "MDTG",
       items: [
         {
-          type: "docSidebar",
-          sidebarId: "docsSidebar",
-          position: "left",
           label: "Documentation",
+          position: "left",
+          sidebarId: "docsSidebar",
+          type: "docSidebar",
         },
         {
           href: "https://github.com/0xflotus/mdtg",
@@ -60,40 +81,19 @@ const config: Config = {
           position: "right",
         },
         {
-          type: "custom-highContrastTheme",
           position: "right",
+          type: "custom-highContrastTheme",
         },
       ],
-    },
-    footer: {
-      style: "dark",
-      links: [
-        {
-          title: "Documentation",
-          items: [
-            {
-              label: "Getting started",
-              to: "/docs/intro",
-            },
-          ],
-        },
-        {
-          title: "Project",
-          items: [
-            {
-              label: "GitHub",
-              href: "https://github.com/0xflotus/mdtg",
-            },
-          ],
-        },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} 0xflotus. Built with Docusaurus.`,
+      title: "MDTG",
     },
     prism: {
-      theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      theme: prismThemes.github,
     },
   } satisfies Preset.ThemeConfig,
+  title: "MDTG",
+  url: "https://0xflotus.github.io",
 };
 
 export default config;

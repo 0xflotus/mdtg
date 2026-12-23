@@ -1,6 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6.57.0/schema.json",
   "ignoreBinaries": ["hurl"],
+  "ignoreDependencies": ["@systemfsoftware/stryker-js-vitest-runner"],
   "workspaces": {
     ".": {
       "entry": ["src/**/*.js", "stryker.config.mjs"]
@@ -8,6 +9,5 @@
     "docs": {
       "project": ["**/*.ts", "**/*.tsx", "**/*.mdx"]
     }
-  },
-  "ignoreDependencies": ["@systemfsoftware/stryker-js-vitest-runner"]
+  }
 }

@@ -27,47 +27,47 @@ const MONTH_NAMES = [
 ];
 
 const ARBITRARY_DATE = date({
-  min: new Date(Date.UTC(2001, 0, 2)),
   max: new Date(Date.UTC(2098, 10, 30, 23, 59, 59, 999)),
+  min: new Date(Date.UTC(2001, 0, 2)),
   noInvalidDate: true,
 });
 
 const SHORT_FORM_PARTS = record({
-  year: integer({ min: 2000, max: 2099 }),
-  month: integer({ min: 0, max: 11 }),
-  day: integer({ min: 3, max: 26 }),
-  hours: integer({ min: 0, max: 23 }),
-  minutes: integer({ min: 0, max: 59 }),
-  seconds: integer({ min: 0, max: 59 }),
-  milliseconds: integer({ min: 0, max: 999 }),
+  day: integer({ max: 26, min: 3 }),
+  hours: integer({ max: 23, min: 0 }),
+  milliseconds: integer({ max: 999, min: 0 }),
+  minutes: integer({ max: 59, min: 0 }),
+  month: integer({ max: 11, min: 0 }),
+  seconds: integer({ max: 59, min: 0 }),
   timezone: constantFrom(...TIMEZONES),
+  year: integer({ max: 2099, min: 2000 }),
 });
 
 const REFERENCE_DATE_PARTS = record({
-  referenceYear: integer({ min: 2000, max: 2099 }),
-  referenceMonth: integer({ min: 0, max: 11 }),
-  day: integer({ min: 1, max: 28 }),
-  hours: integer({ min: 0, max: 23 }),
-  minutes: integer({ min: 0, max: 59 }),
+  day: integer({ max: 28, min: 1 }),
+  hours: integer({ max: 23, min: 0 }),
+  minutes: integer({ max: 59, min: 0 }),
+  referenceMonth: integer({ max: 11, min: 0 }),
+  referenceYear: integer({ max: 2099, min: 2000 }),
 });
 
 const STANDARD_FORMAT_PARTS = record({
-  year: integer({ min: 2000, max: 2099 }),
-  month: integer({ min: 1, max: 12 }),
-  day: integer({ min: 0, max: 32 }),
-  hours: integer({ min: 0, max: 25 }),
-  minutes: integer({ min: 0, max: 65 }),
+  day: integer({ max: 32, min: 0 }),
+  hours: integer({ max: 25, min: 0 }),
+  minutes: integer({ max: 65, min: 0 }),
+  month: integer({ max: 12, min: 1 }),
+  year: integer({ max: 2099, min: 2000 }),
 });
 
 const ROUND_TRIP_OPTIONS = {
+  endOnFailure: true,
   numRuns: 100_000,
   plugins: [interruptAfterTimeLimit(10_000, { failOnInterrupt: true })],
-  endOnFailure: true,
 };
 
 const EDGE_CASE_OPTIONS = {
-  numRuns: 10_000,
   endOnFailure: true,
+  numRuns: 10_000,
 };
 
 const pad = (value) => String(value).padStart(2, "0");
@@ -200,7 +200,7 @@ describe("Additional MDTG edge cases", () => {
 
   it("truncates milliseconds consistently in every valid extended-form date", async () => {
     await assert(
-      property(ARBITRARY_DATE, integer({ min: 0, max: 999 }), (originalDate, milliseconds) => {
+      property(ARBITRARY_DATE, integer({ max: 999, min: 0 }), (originalDate, milliseconds) => {
         const dateWithMilliseconds = new Date(originalDate);
         dateWithMilliseconds.setUTCMilliseconds(milliseconds);
         const formatted = formatMDTG(dateWithMilliseconds, {

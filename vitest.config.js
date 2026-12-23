@@ -3,33 +3,28 @@ import AlphabeticalSequencer from "./test/alphabetical-sequencer.js";
 
 export default defineConfig({
   test: {
-    fileParallelism: false,
-    isolate: false,
-    passWithNoTests: false,
-    reporters: ["verbose"],
-    slowTestThreshold: 2_000,
-    hideSkippedTests: false,
-    sequence: {
-      sequencer: AlphabeticalSequencer,
-    },
     benchmark: {
       include: ["**/*.bench.js"],
     },
     coverage: {
-      include: ["src/**/*.js"],
       exclude: ["**/*.d.ts", "**/index.js", "**/test/**"],
+      include: ["src/**/*.js"],
       thresholds: {
-        lines: 90,
-        functions: 90,
         branches: 80,
+        functions: 90,
+        lines: 90,
         statements: 90,
       },
     },
+    fileParallelism: false,
+    hideSkippedTests: false,
+    isolate: false,
+    passWithNoTests: false,
     projects: [
       {
         test: {
-          name: "unit",
           include: ["test/spec/**/*.test.js"],
+          name: "unit",
           sequence: {
             groupOrder: 0,
           },
@@ -37,8 +32,8 @@ export default defineConfig({
       },
       {
         test: {
-          name: "integration",
           include: ["test/integration/**/*.test.js"],
+          name: "integration",
           sequence: {
             groupOrder: 1,
           },
@@ -46,8 +41,8 @@ export default defineConfig({
       },
       {
         test: {
-          name: "behavior",
           include: ["test/features/**/*.test.js"],
+          name: "behavior",
           sequence: {
             groupOrder: 2,
           },
@@ -55,8 +50,8 @@ export default defineConfig({
       },
       {
         test: {
-          name: "property",
           include: ["test/property.test.js"],
+          name: "property",
           sequence: {
             groupOrder: 3,
           },
@@ -64,5 +59,10 @@ export default defineConfig({
         },
       },
     ],
+    reporters: ["verbose"],
+    sequence: {
+      sequencer: AlphabeticalSequencer,
+    },
+    slowTestThreshold: 2_000,
   },
 });
