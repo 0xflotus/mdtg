@@ -156,19 +156,19 @@ describe("Additional MDTG edge cases", () => {
         const value = `${pad(parts.day)}${pad(parts.hours)}${pad(parts.minutes)}Z${
           MONTH_NAMES[parts.month - 1]
         }${String(parts.year).slice(-2)}`;
-        const candidate = new Date(0);
-        candidate.setUTCFullYear(parts.year, parts.month - 1, parts.day);
-        candidate.setUTCHours(parts.hours, parts.minutes, 0, 0);
+        const isLeapYear =
+          parts.year % 4 === 0 && (parts.year % 100 !== 0 || parts.year % 400 === 0);
+        const daysInMonth = [31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][
+          parts.month - 1
+        ];
         const expectedValid =
-          candidate.getUTCFullYear() === parts.year &&
-          candidate.getUTCMonth() === parts.month - 1 &&
-          candidate.getUTCDate() === parts.day &&
-          candidate.getUTCHours() === parts.hours &&
-          candidate.getUTCMinutes() === parts.minutes;
+          parts.day >= 1 && parts.day <= daysInMonth && parts.hours <= 23 && parts.minutes <= 59;
 
         expect(isValidMDTG(value)).toBe(expectedValid);
         if (expectedValid) {
-          expect(parseMDTG(value)).toEqual(candidate);
+          expect(parseMDTG(value)).toEqual(
+            new Date(Date.UTC(parts.year, parts.month - 1, parts.day, parts.hours, parts.minutes)),
+          );
         } else {
           expect(() => parseMDTG(value)).toThrow(RangeError);
         }

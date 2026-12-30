@@ -36,10 +36,10 @@ describe("parseMDTG()", () => {
   });
 
   it("parses short form using the current month and year", () => {
-    const now = new Date();
-    expect(parseMDTG("121155Z")).toEqual(
-      new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 12, 11, 55)),
-    );
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(Date.UTC(2024, 7, 12, 11, 55)));
+
+    expect(parseMDTG("121155Z")).toEqual(new Date(Date.UTC(2024, 7, 12, 11, 55)));
   });
 
   it("parses short form using an explicit reference date", () => {

@@ -4,6 +4,10 @@ import { formatMDTG } from "../../src/index.js";
 describe("formatMDTG()", () => {
   const date = new Date(Date.UTC(2024, 7, 12, 11, 55, 30));
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it.each([
     [{ form: "short" }, "121155Z"],
     [{ form: "standard" }, "121155Zaug24"],
@@ -31,12 +35,10 @@ describe("formatMDTG()", () => {
   });
 
   it("uses the current date by default", () => {
-    const now = new Date();
-    const expected = `${String(now.getUTCDate()).padStart(2, "0")}${String(
-      now.getUTCHours(),
-    ).padStart(2, "0")}${String(now.getUTCMinutes()).padStart(2, "0")}Z`;
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(Date.UTC(2024, 7, 12, 11, 55)));
 
-    expect(formatMDTG(undefined, { form: "short" })).toBe(expected);
+    expect(formatMDTG(undefined, { form: "short" })).toBe("121155Z");
   });
 
   it.each(["2024", 123, {}, new Date("invalid")])("rejects %s as a date", (invalidDate) => {
